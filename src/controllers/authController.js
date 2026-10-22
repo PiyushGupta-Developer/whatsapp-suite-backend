@@ -235,14 +235,12 @@ exports.register = async (req, res) => {
   }
 };
 
-
-
-
 exports.forgotPassword = async (req, res) => {
   try {
     const email = String(req.body.email || "")
       .trim()
       .toLowerCase();
+
     const { newPassword, confirmPassword } = req.body;
 
     if (!email || !newPassword || !confirmPassword) {
@@ -252,13 +250,7 @@ exports.forgotPassword = async (req, res) => {
       });
     }
 
-    if (newPassword.length < 8) {
-      return res.status(400).json({
-        success: false,
-        message: "Password must be at least 8 characters",
-      });
-    }
-
+    // Register ki tarah password length restriction nahi hai
     if (newPassword !== confirmPassword) {
       return res.status(400).json({
         success: false,
@@ -279,8 +271,6 @@ exports.forgotPassword = async (req, res) => {
       }
 
       user.password = newPassword;
-
-      // Existing User model password hashing hook is required.
       await user.save();
     } else {
       await init();
