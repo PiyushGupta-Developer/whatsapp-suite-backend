@@ -44,6 +44,11 @@ router.get(
   h(auth.getMe, 'auth.getMe')
 );
 
+router.post(
+  "/auth/forgot-password",
+  h(auth.forgotPassword, "auth.forgotPassword"),
+);
+
 // ============================================================
 // PROFILE / PERMISSIONS
 // ============================================================
